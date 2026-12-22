@@ -1,0 +1,13 @@
+{
+  "howto": "Pick up a shard with the left mouse button and bring it to its place on the wheel. Drag the wheel to turn it. Drag the table to turn the whole table. Scroll to zoom.",
+  "keys": "Keys: Q and E turn the wheel, H hint, G preview, Space smash, F11 full screen, Esc back.",
+  "tip.table": "The table turns too: drag beside the wheel",
+  "tip.turn": "Right place, now turn it: right mouse button and wheel",
+  "pad": "Right mouse button turns the shard, the wheel tilts it",
+  "graphics": "Graphics",
+  "graphics.high": "Pretty",
+  "graphics.low": "Fast",
+  "fullscreen": "Full screen",
+  "quit": "Quit game",
+  "unzip": "The file lpcore.dll is missing next to the game. Unpack the whole archive into a folder and start the game from there."
+}

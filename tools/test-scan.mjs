@@ -1,0 +1,10 @@
+// Проверка реконструкции по силуэтам без браузера: проецируем известную кружку и сравниваем объём.
+import { MODELS } from '../src/models.js'; import { buildQuick, buildHull, gridFn, clean } from '../src/scan.js';
+const W = 108, H = 144;
+function sil(m, phi, el, jx = 0, k = 1) { const b = m.bounds, cy = (b[1] + b[4]) / 2, S = 40 * k, M = new Uint8Array(W * H), r = [Math.cos(phi), 0, -Math.sin(phi)], u = [-Math.sin(el) * Math.sin(phi), Math.cos(el), -Math.sin(el) * Math.cos(phi)], d = [Math.sin(phi) * Math.cos(el), Math.sin(el), Math.cos(phi) * Math.cos(el)]; const solid = (x, y, z) => m.outer(x, y, z);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const U = (x + 0.5 - W / 2 - jx) / S, V = -(y + 0.5 - H / 2) / S; let t = 4, hit = 0; for (let i = 0; i < 90 && t > -4; i++) { const e = solid(U * r[0] + V * u[0] + d[0] * t, cy + V * u[1] + d[1] * t, U * r[2] + V * u[2] + d[2] * t); if (e < 0.004) { hit = 1; break; } t -= Math.max(0.01, e * 0.8); } M[y * W + x] = hit; } return clean(M, W, H); }
+const cmp = (m, s, cut = 0) => { const f = gridFn(s.grid), b = m.bounds, k = Math.max(b[4], (b[3] - b[0]) * .95, (b[5] - b[2]) * .95) / 2.1; let I = 0, U = 0; const cx = s.kind === 'hull' ? (b[0] + b[3]) / 2 : 0; for (let x = b[0]; x < b[3]; x += .06) for (let y = .03; y < b[4]; y += .06) for (let z = b[2]; z < b[5]; z += .06) { const a = m.outer(x, y, z) < 0, c = f((x - cx) / k, y / k, z / k) < 0; I += a && c; U += a || c; } return (I / U).toFixed(3); };
+for (const id of ['mug', 'vase', 'teapot', 'pig', 'cat', 'mushroom']) { const m = MODELS.find(m => m.id === id);
+  const q = buildQuick(sil(m, 0, 0), W, H); const mk = (n, el, j, kk) => [...Array(n)].map((_, i) => { const phi = i / n * Math.PI * 2; return { mask: sil(m, phi, el, j * Math.sin(i * 7.3) * 6, 1 + kk * Math.sin(i * 3.1) * .08), w: W, h: H, phi, el }; });
+  let t = Date.now(); const h = buildHull(mk(8, 0.3, 0, 0)); t = Date.now() - t; const h2 = buildHull(mk(12, 0.3, 1, 1));
+  console.log(id.padEnd(9), 'фото:', q.kind, 'IoU', cmp(m, q), 'верх', q.open, '| штатив 8:', cmp(m, h), h.open, h.cut.toFixed(2), t + 'мс | с рук 12:', cmp(m, h2)); }

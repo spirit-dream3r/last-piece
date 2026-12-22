@@ -1,0 +1,13 @@
+{
+  "howto": "Parçani siçqonçaning çap tugmasi bilan olib, doiradagi joyiga olib boring. Doirani tortsangiz, u aylanadi. Stolni tortsangiz, butun stol aylanadi. Ğildirakça yaqinlaştiradi.",
+  "keys": "Tugmalar: Q va E doirani aylantiradi, H maslahat, G namuna, Space sindiriş, F11 butun ekran, Esc orqaga.",
+  "tip.table": "Stol ham aylanadi: doira yonidan torting",
+  "tip.turn": "Joyi töğri, endi uni öng tugma va ğildirakça bilan buring",
+  "pad": "Siçqonçaning öng tugmasi parçani aylantiradi, ğildirakça esa qiyşaytiradi",
+  "graphics": "Grafika",
+  "graphics.high": "Çiroyli",
+  "graphics.low": "Tezkor",
+  "fullscreen": "Butun ekran",
+  "quit": "Öyindan çiqiş",
+  "unzip": "Öyin yonida lpcore.dll fayli yöq. Arxivni töliq alohida papkaga oçing va öyinni öşa yerdan işga tuşiring."
+}

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Last Piece</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#2c1a18">
+<link rel="stylesheet" href="style.css"></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="lpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd07a"/><stop offset=".55" stop-color="#f0ab4e"/><stop offset="1" stop-color="#cf7f2c"/></linearGradient><symbol id="lp" viewBox="300 324 578 474"><path d="M352 452H676V706H440Q352 706 352 640Z" fill="#7a4028"/><path d="M352 452H676V486Q640 510 595 488T514 488T433 488T352 488Z" fill="#a4623c"/><path d="M306 330H398V628Q398 700 470 700H560L590 746L556 792H462Q306 792 306 640Z" fill="#fbeed8"/><path fill-rule="evenodd" d="M610 330H726A146 146 0 0 1 726 622H702V792H588L622 746L592 700H610ZM702 422V530H726A54 54 0 0 0 726 422Z" fill="url(#lpg)"/></symbol></defs></svg>
+<canvas id="gl"></canvas><div id="vig"></div>
+<header id="top"><div id="brand"><svg class="logo" aria-hidden="true"><use href="#lp"/></svg><span>Last Piec<i>e</i></span></div><div id="prog" hidden><b id="pn"></b><i><s id="pb"></s></i><span id="pt"></span></div><nav>
+<button class="ic" id="bShelf" data-ta="shelf"></button><button class="ic" id="bTable" data-ta="table"></button><button class="ic" id="bSet" data-ta="settings"></button><button class="ic" id="bExit" data-ta="finish" hidden></button></nav></header>
+<div id="toast" role="status"></div>
+<section id="home"><div class="who"><button class="ar" id="prev" data-ta="prev"></button><div><h1 id="mn"></h1><p id="mt"></p></div><button class="ar" id="next" data-ta="next"></button></div>
+<div class="row"><div class="seg" id="cnt" role="radiogroup" data-ta="howMany"></div></div>
+<label class="sw"><span><span data-t="rotSelf"></span><small data-t="rotSelf.hint"></small></span><input type="checkbox" id="rot"><i></i></label>
+<div class="cta"><button class="btn soft" id="bScan"></button><button class="btn main" id="bBreak" data-t="smash"></button></div><button class="link" id="bCont" hidden></button></section>
+<section id="hold" hidden><button class="btn main" id="bDrop" data-t="drop"></button><button class="link" id="bSpare" data-t="spare"></button></section>
+<section id="play" hidden><div id="pad" hidden data-ta="pad.aria"><span data-t="pad"></span></div><div class="tools"><button class="tool" id="bGhost"></button><button class="tool" id="bHint"></button></div></section>
+<section id="done" class="sheet" hidden><h2 id="dn"></h2><p id="dt"></p><div id="lad" hidden><p id="ladT" role="status"></p><form id="ladF" hidden><input type="text" id="ladN" maxlength="16" autocomplete="off" data-tp="ladder.name" data-ta="ladder.name"><button class="btn soft" id="ladGo" data-t="ladder.send"></button></form></div><div class="cta"><button class="btn soft" id="bAgain" data-t="again"></button><button class="btn main" id="bHome" data-t="toShelf"></button></div></section>
+<section id="shelf" class="sheet tall" hidden><div class="hd"><h2 data-t="shelf"></h2><button class="ic x" data-close data-ta="close"></button></div><div id="grid"></div></section>
+<section id="tableS" class="sheet" hidden><div class="hd"><h2 data-t="table"></h2><button class="ic x" data-close data-ta="close"></button></div>
+<h3 data-t="surface"></h3><div class="tiles" id="texs"></div><h3 data-t="color"></h3><div class="dots" id="cols"></div>
+<div class="sl"><label><span data-t="hue"></span><input type="range" id="cH" min="0" max="360"></label><label><span data-t="saturation"></span><input type="range" id="cS" min="0" max="80"></label><label><span data-t="lightness"></span><input type="range" id="cL" min="14" max="86"></label></div>
+<h3 data-t="light"></h3><div class="seg" id="lights"></div></section>
+<section id="setS" class="sheet" hidden><div class="hd"><h2 data-t="settings"></h2><button class="ic x" data-close data-ta="close"></button></div>
+<h3 data-t="language"></h3><div class="seg wrap" id="lang" data-ta="language"></div>
+<label class="sw"><span data-t="sounds"></span><input type="checkbox" id="sSound"><i></i></label><label class="sw"><span data-t="music"></span><input type="checkbox" id="sMusic"><i></i></label><label class="sw"><span data-t="vibration"></span><input type="checkbox" id="sVib"><i></i></label>
+<label class="sw" id="ladSw" hidden><span><span data-t="ladder.auto"></span><small id="ladWho"></small></span><input type="checkbox" id="sLad"><i></i></label>
+<p class="fine" data-t="howto"></p><p class="ver" id="ver"></p></section>
+<section id="spec" class="sheet" hidden><div class="hd"><h2 data-t="spec"></h2><button class="ic x" id="specX" data-ta="close"></button></div><div class="scroll">
+<label class="fld"><span data-t="spec.name"></span><input type="text" id="tName" maxlength="28" autocomplete="off"></label><dl id="tInfo"></dl><div class="pal" id="tPal"></div>
+<h3 data-t="spec.inside"></h3><div class="seg" id="tHol"></div><h3 data-t="spec.finish"></h3><div class="seg" id="tFin"></div>
+<div class="sl"><label><span><span data-t="spec.height"></span> <b id="vCm"></b></span><input type="range" id="tCm" min="3" max="40" step="0.5"></label><label><span><span data-t="spec.wall"></span> <b id="vWall"></b></span><input type="range" id="tWall" min="0.08" max="0.2" step="0.01"></label><label><span><span data-t="spec.cut"></span> <b id="vCut"></b></span><input type="range" id="tCut" min="0" max="0.45" step="0.01"></label><label id="lDepth"><span><span data-t="spec.depth"></span> <b id="vDepth"></b></span><input type="range" id="tDepth" min="0.4" max="2" step="0.05"></label></div></div>
+<div class="cta"><button class="btn soft" id="tRe" data-t="spec.retake"></button><button class="btn main" id="tOk" data-t="spec.ok"></button></div></section>
+<section id="scan" hidden><video id="cam" playsinline muted autoplay></video><canvas id="ov"></canvas>
+<div class="sctop"><button class="ic x" id="scX" data-ta="close"></button><div class="seg dark" id="scMode"></div></div>
+<div id="scRing" hidden></div><p id="scTip"></p>
+<div id="scCam" class="scbar"><button class="tool" id="scFile"></button><button id="shot" data-ta="cam.shoot"></button><i class="tool" style="visibility:hidden"></i></div>
+<div id="scEdit" class="scbar ed" hidden><label><span data-t="cam.sens"></span><input type="range" id="scSens" min="-1" max="1" step="0.05" value="0"></label><div class="seg dark" id="scBr"></div><div class="cta"><button class="btn soft" id="scRe" data-t="spec.retake"></button><button class="btn main" id="scOk" data-t="cam.ok"></button></div></div>
+<input type="file" id="file" accept="image/*" hidden></section>
+<div id="load"><svg class="logo" aria-hidden="true"><use href="#lp"/></svg><b>Last Piec<i>e</i></b><span data-t="loading"></span></div>
+<script src="game.js"></script></body></html>
